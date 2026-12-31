@@ -57,13 +57,14 @@ export function ReelplexiPlaybackPanel({ title, resolve }: { title: string; reso
     <div className="relative aspect-video overflow-hidden bg-muted sm:rounded-lg">
       {link ? link.mode === 'embed' ? <iframe key={link.url} src={link.url} title={`${title} hosted player`}
         allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowFullScreen
-        referrerPolicy="strict-origin-when-cross-origin" onError={fail} className="absolute inset-0 h-full w-full border-0" />
+        referrerPolicy="strict-origin-when-cross-origin" className="absolute inset-0 h-full w-full border-0" />
         : <Suspense fallback={<VideoLoader />}><MoviePlayer key={`${link.url}-${attempt}`} src={link.url} title={title} onError={fail} /></Suspense>
         : stage === 'pending' || stage === 'failed' ? <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 text-center">
           <p role={stage === 'failed' ? 'alert' : 'status'}>{message || 'Playback failed. Please try again.'}</p>
           <Button variant="secondary" onClick={retry}>Retry Playback</Button>
         </div> : <VideoLoader />}
     </div>
+    {link?.mode === 'embed' && <div className="mt-3 px-4 sm:px-0"><Button variant="secondary" onClick={fail}>Player not working?</Button></div>}
     <p className="mt-2 px-4 text-xs text-muted-foreground sm:px-0">{stage === 'refresh' && !link ? 'Refreshing the video link…' : stage === 'embed' && !link ? 'Opening the alternative player…' : stage === 'pending' ? 'Streaming and downloads will be available after the Reelplexi connection is verified.' : ''}</p>
   </div>;
 }

@@ -36,7 +36,7 @@ export async function reelplexiDetail(id: number): Promise<MediaDetail | null> {
     .eq('tmdb_id', row.tmdb_id).eq('kind', 'movie').eq('visible', true).order('id').limit(30) : { data: [row] };
   return { ...card(row), genres: row.genres, runtime: row.minutes ? `${row.minutes} min` : '', tagline: '',
     trailerKey: null, cast: [], similar: [], reelplexi: { providerId: row.provider_id,
-      versions: (siblings.data ?? [row]).map(s => ({ id: reelplexiCardId(s.id), vj: s.vj, providerId: s.provider_id })) } };
+      versions: [row, ...(siblings.data ?? []).filter(s => s.id !== row.id)].map(s => ({ id: reelplexiCardId(s.id), vj: s.vj, providerId: s.provider_id })) } };
 }
 export async function reelplexiPlayback(id: number, _mode: 'stream' | 'embed'): Promise<ReelplexiPlayback> {
   // Fail closed until the provider's actual signing contract and connection are available.

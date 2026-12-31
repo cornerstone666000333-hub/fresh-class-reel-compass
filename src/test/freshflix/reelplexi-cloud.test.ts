@@ -31,6 +31,10 @@ it('does not guess siblings by title when TMDB is missing', async () => {
   expect((await reelplexiDetail(-30_000_000_001))?.reelplexi?.versions).toHaveLength(1);
   expect(mock.calls.filter(c => c[0] === 'from')).toHaveLength(1);
 });
+it('keeps the selected VJ available if the bounded siblings page excludes it', async () => {
+  mock.responses.push({ data: row, error: null }, { data: [{ id: 2, vj: 'VJ Emmy', provider_id: 'mov_2' }], error: null });
+  expect((await reelplexiDetail(-30_000_000_001))?.reelplexi?.versions.map(v => v.id)).toEqual([-30_000_000_001, -30_000_000_002]);
+});
 it('fails closed without signing and never requests an unsigned video link', async () => {
   const fetch = vi.spyOn(globalThis, 'fetch');
   mock.responses.push({ data: { ...row, tmdb_id: null }, error: null });

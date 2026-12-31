@@ -25,7 +25,8 @@ it('refreshes once and falls back to a hosted player after a second direct failu
   fireEvent.error(screen.getByTitle('Test movie'));
   expect(await screen.findByTitle('Test movie hosted player')).toHaveAttribute('src', 'https://example.com/embed?token=test');
   expect(resolve.mock.calls).toEqual([['stream'], ['stream'], ['embed']]);
-  fireEvent.error(screen.getByTitle('Test movie hosted player'));
+  // Cross-origin iframes do not reliably report playback failures to their parent.
+  fireEvent.click(screen.getByRole('button', { name: 'Player not working?' }));
   expect(await screen.findByRole('alert')).toHaveTextContent('Playback failed');
   expect(resolve).toHaveBeenCalledTimes(3);
 });
