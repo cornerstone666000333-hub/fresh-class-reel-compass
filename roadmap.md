@@ -281,4 +281,5 @@
 - [x] Verify the Library logo share tags and freshteachers.technology canonical address in the running preview.
 - [ ] Connect the Live Website key without HMAC, import real movies and verify streaming/downloads.
 - [ ] Add authenticated, bounded ongoing catalog updates and check import safety.
-- [ ] Add HMAC when Reelplexi supplies its signing instructions; key-only requests are approved for now.
+- [ ] Add Reelplexi’s documented Ed25519/P-256 website signing and verify signature tests; keep approved key-only requests until a private key is saved.
+- [ ] Register the matching public key in Reelplexi, save REELPLEXI_SIGNING_PRIVATE_KEY securely, and verify signed live catalog, streaming and downloads (waits on the owner’s key registration).

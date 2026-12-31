@@ -1,12 +1,19 @@
-/** Provider credentials stay here; HMAC can be added at this request boundary later. */
+import { reelplexiSigningHeaders } from './reelplexi-signing.server';
+
+/** Provider credentials and website signing stay on the server. */
 export async function requestReelplexi(path: string, method: 'GET' | 'POST' = 'GET'): Promise<unknown> {
   const key = process.env['REELPLEXI_API_KEY'];
   if (!key) throw new Error('Reelplexi is not connected yet.');
-  const response = await fetch(`https://api.reelplexi.com${path}`, {
+  const url = new URL(path, 'https://api.reelplexi.com');
+  if (!path.startsWith('/v1/') || url.origin !== 'https://api.reelplexi.com' || !url.pathname.startsWith('/v1/') || url.hash) {
+    throw new Error('Invalid Reelplexi request path.');
+  }
+  const signingHeaders = await reelplexiSigningHeaders(method, url.pathname);
+  const response = await fetch(url.href, {
     method, redirect: 'error', signal: AbortSignal.timeout(15000),
     headers: { Authorization: `Bearer ${key}`, 'X-API-Key': key, Accept: 'application/json',
       Origin: 'https://freshteachers.technology', Referer: 'https://freshteachers.technology/',
-      'User-Agent': 'FreshTeachers-Reelplexi/1.0' },
+      'User-Agent': 'FreshTeachers-Reelplexi/1.0', ...signingHeaders },
   });
   // Never return or log raw provider bodies: they can echo credentials and signed URLs.
   if (!response.ok) throw new Error(`Reelplexi request failed (${response.status}).`);
