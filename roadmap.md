@@ -279,4 +279,6 @@
 - [x] Prepare one-refresh/hosted-player recovery, including a manual hosted-player failure control; all 26 focused Reelplexi/sharing tests pass and build is clean. Desktop/phone archive and series navigation pass.
 - [x] Prepare bounded 25-title metadata batches, validating identifiers, artwork and genuine TMDB grouping; reject malformed pages without silently advancing. No provider requests or live writes until signing is supplied.
 - [x] Verify the Library logo share tags and freshteachers.technology canonical address in the running preview.
-- [ ] Connect the live key, implement signing, import real titles and verify streaming/downloads (waits on Reelplexi HMAC documentation and secure connection).
+- [ ] Connect the Live Website key without HMAC, import real movies and verify streaming/downloads.
+- [ ] Add authenticated, bounded ongoing catalog updates and check import safety.
+- [ ] Add HMAC when Reelplexi supplies its signing instructions; key-only requests are approved for now.

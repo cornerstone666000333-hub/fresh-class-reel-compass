@@ -8,3 +8,12 @@ export const getReelplexiPlayback = createServerFn({ method: 'GET' })
     const { reelplexiPlayback } = await import('./reelplexi.server');
     return reelplexiPlayback(data.id, data.mode);
   });
+
+export const getReelplexiDownload = createServerFn({ method: 'GET' })
+  .inputValidator(z.object({ id: z.number().safe() }))
+  .handler(async ({ data }) => {
+    const { setResponseHeader } = await import('@tanstack/react-start/server');
+    setResponseHeader('Cache-Control', 'no-store');
+    const { reelplexiDownload } = await import('./reelplexi.server');
+    return reelplexiDownload(data.id);
+  });

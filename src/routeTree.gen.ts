@@ -96,6 +96,7 @@ import { Route as TvDisclaimerRouteImport } from './routes/tv.disclaimer'
 import { Route as TvPrivacyRouteImport } from './routes/tv.privacy'
 import { Route as TvTermsRouteImport } from './routes/tv.terms'
 import { Route as ApiPublicMovieDataRouteImport } from './routes/api/public/movie-data'
+import { Route as ApiPublicReelplexiSyncRouteImport } from './routes/api/public/reelplexi-sync'
 import { Route as ApiPublicTestDocumentRouteImport } from './routes/api/public/test-document'
 import { Route as ApiStudioSplatRouteImport } from './routes/api/studio/$'
 import { Route as BookshopPostDiscoverTheRoleOfAcademicBookstoresInKampalaRouteImport } from './routes/bookshop.post_.discover-the-role-of-academic-bookstores-in-kampala'
@@ -580,6 +581,11 @@ const ApiPublicMovieDataRoute = ApiPublicMovieDataRouteImport.update({
   path: '/api/public/movie-data',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicReelplexiSyncRoute = ApiPublicReelplexiSyncRouteImport.update({
+  id: '/api/public/reelplexi-sync',
+  path: '/api/public/reelplexi-sync',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicTestDocumentRoute = ApiPublicTestDocumentRouteImport.update({
   id: '/api/public/test-document',
   path: '/api/public/test-document',
@@ -928,6 +934,7 @@ export interface FileRoutesByFullPath {
   '/tube/': typeof TubeIndexRoute
   '/tv/': typeof TvIndexRoute
   '/api/public/movie-data': typeof ApiPublicMovieDataRoute
+  '/api/public/reelplexi-sync': typeof ApiPublicReelplexiSyncRoute
   '/api/public/test-document': typeof ApiPublicTestDocumentRoute
   '/api/studio/$': typeof ApiStudioSplatRoute
   '/bookshop/post/discover-the-role-of-academic-bookstores-in-kampala': typeof BookshopPostDiscoverTheRoleOfAcademicBookstoresInKampalaRoute
@@ -1058,6 +1065,7 @@ export interface FileRoutesByTo {
   '/tube': typeof TubeIndexRoute
   '/tv': typeof TvIndexRoute
   '/api/public/movie-data': typeof ApiPublicMovieDataRoute
+  '/api/public/reelplexi-sync': typeof ApiPublicReelplexiSyncRoute
   '/api/public/test-document': typeof ApiPublicTestDocumentRoute
   '/api/studio/$': typeof ApiStudioSplatRoute
   '/bookshop/post/discover-the-role-of-academic-bookstores-in-kampala': typeof BookshopPostDiscoverTheRoleOfAcademicBookstoresInKampalaRoute
@@ -1196,6 +1204,7 @@ export interface FileRoutesById {
   '/tube/': typeof TubeIndexRoute
   '/tv/': typeof TvIndexRoute
   '/api/public/movie-data': typeof ApiPublicMovieDataRoute
+  '/api/public/reelplexi-sync': typeof ApiPublicReelplexiSyncRoute
   '/api/public/test-document': typeof ApiPublicTestDocumentRoute
   '/api/studio/$': typeof ApiStudioSplatRoute
   '/bookshop/post_/discover-the-role-of-academic-bookstores-in-kampala': typeof BookshopPostDiscoverTheRoleOfAcademicBookstoresInKampalaRoute
@@ -1335,6 +1344,7 @@ export interface FileRouteTypes {
     | '/tube/'
     | '/tv/'
     | '/api/public/movie-data'
+    | '/api/public/reelplexi-sync'
     | '/api/public/test-document'
     | '/api/studio/$'
     | '/bookshop/post/discover-the-role-of-academic-bookstores-in-kampala'
@@ -1465,6 +1475,7 @@ export interface FileRouteTypes {
     | '/tube'
     | '/tv'
     | '/api/public/movie-data'
+    | '/api/public/reelplexi-sync'
     | '/api/public/test-document'
     | '/api/studio/$'
     | '/bookshop/post/discover-the-role-of-academic-bookstores-in-kampala'
@@ -1602,6 +1613,7 @@ export interface FileRouteTypes {
     | '/tube/'
     | '/tv/'
     | '/api/public/movie-data'
+    | '/api/public/reelplexi-sync'
     | '/api/public/test-document'
     | '/api/studio/$'
     | '/bookshop/post_/discover-the-role-of-academic-bookstores-in-kampala'
@@ -1676,6 +1688,7 @@ export interface RootRouteChildren {
   MoreRepoRoute: typeof MoreRepoRoute
   NewDocumentsCategoryRoute: typeof NewDocumentsCategoryRoute
   ApiPublicMovieDataRoute: typeof ApiPublicMovieDataRoute
+  ApiPublicReelplexiSyncRoute: typeof ApiPublicReelplexiSyncRoute
   ApiPublicTestDocumentRoute: typeof ApiPublicTestDocumentRoute
   ApiStudioSplatRoute: typeof ApiStudioSplatRoute
   ApiPublicSongFileNameRoute: typeof ApiPublicSongFileNameRoute
@@ -2292,6 +2305,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/movie-data'
       fullPath: '/api/public/movie-data'
       preLoaderRoute: typeof ApiPublicMovieDataRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/reelplexi-sync': {
+      id: '/api/public/reelplexi-sync'
+      path: '/api/public/reelplexi-sync'
+      fullPath: '/api/public/reelplexi-sync'
+      preLoaderRoute: typeof ApiPublicReelplexiSyncRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/test-document': {
@@ -2941,6 +2961,7 @@ const rootRouteChildren: RootRouteChildren = {
   MoreRepoRoute: MoreRepoRoute,
   NewDocumentsCategoryRoute: NewDocumentsCategoryRoute,
   ApiPublicMovieDataRoute: ApiPublicMovieDataRoute,
+  ApiPublicReelplexiSyncRoute: ApiPublicReelplexiSyncRoute,
   ApiPublicTestDocumentRoute: ApiPublicTestDocumentRoute,
   ApiStudioSplatRoute: ApiStudioSplatRoute,
   ApiPublicSongFileNameRoute: ApiPublicSongFileNameRoute,

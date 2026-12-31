@@ -38,10 +38,30 @@ export async function reelplexiDetail(id: number): Promise<MediaDetail | null> {
     trailerKey: null, cast: [], similar: [], reelplexi: { providerId: row.provider_id,
       versions: [row, ...(siblings.data ?? []).filter(s => s.id !== row.id)].map(s => ({ id: reelplexiCardId(s.id), vj: s.vj, providerId: s.provider_id })) } };
 }
-export async function reelplexiPlayback(id: number, _mode: 'stream' | 'embed'): Promise<ReelplexiPlayback> {
-  // Fail closed until the provider's actual signing contract and connection are available.
-  // Do not invent HMAC headers or issue unsigned requests with the owner's live key.
+export async function reelplexiPlayback(id: number, mode: 'stream' | 'embed'): Promise<ReelplexiPlayback> {
   const detail = await reelplexiDetail(id);
-  return detail ? { status: 'pending', message: 'Reelplexi playback is being connected. Please try again later.' }
-    : { status: 'unavailable', message: 'This movie is unavailable.' };
+  if (!detail?.reelplexi) return { status: 'unavailable', message: 'This movie is unavailable.' };
+  if (!process.env['REELPLEXI_API_KEY']) return { status: 'pending', message: 'Reelplexi is not connected yet.' };
+  const { requestReelplexi, providerObject, safeReelplexiLink } = await import('./reelplexi-api.server');
+  const providerId = encodeURIComponent(detail.reelplexi.providerId);
+  try {
+    const payload = providerObject(await requestReelplexi(mode === 'stream' ? `/v1/stream/movie/${providerId}`
+      : `/v1/embed/token?content_id=${providerId}&content_type=movie`, mode === 'embed' ? 'POST' : 'GET'));
+    const data = providerObject(payload['data']);
+    const field = mode === 'stream' ? 'stream_url' : 'embed_url';
+    const url = safeReelplexiLink(data[field] ?? payload[field], mode);
+    return url ? { status: 'ready', url, mode } : { status: 'unavailable', message: 'Reelplexi did not provide a safe playback link.' };
+  } catch { return { status: 'unavailable', message: 'Reelplexi playback is temporarily unavailable. Please try again.' }; }
+}
+
+export async function reelplexiDownload(id: number): Promise<{ url: string | null; message: string }> {
+  const detail = await reelplexiDetail(id);
+  if (!detail?.reelplexi) return { url: null, message: 'This movie is unavailable.' };
+  const { requestReelplexi, providerObject, safeReelplexiLink } = await import('./reelplexi-api.server');
+  try {
+    const payload = providerObject(await requestReelplexi(`/v1/download/movie/${encodeURIComponent(detail.reelplexi.providerId)}`));
+    const data = providerObject(payload['data']);
+    const url = safeReelplexiLink(data['download_url'] ?? payload['download_url'], 'download');
+    return { url, message: url ? '' : 'Reelplexi did not provide a safe download link.' };
+  } catch { return { url: null, message: 'The download is temporarily unavailable. Please try again.' }; }
 }
